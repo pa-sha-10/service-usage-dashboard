@@ -43,6 +43,7 @@ def test_filters_match_across_routes():
     rows = client.get("/api/usage", params=params).json()
     result = client.get("/api/summary", params=params).json()
     assert len(rows) == 1
+    assert result["services"][0]["region"] == rows[0]["region"] == "ap-southeast-1"
     assert result["requests"] == rows[0]["requests"] == 276439
     assert result["alert"] is None
     assert client.get("/api/usage?q=absent").json() == []

@@ -8,202 +8,456 @@
       * {
         box-sizing: border-box;
       }
+      :root {
+        --ink: #172343;
+        --muted: #596983;
+        --line: #dfe5ef;
+        --blue: #315bda;
+      }
       body {
         margin: 0;
-        background: #f4f6fa;
-        color: #192945;
+        background: #f5f7fb;
+        color: var(--ink);
         font:
-          14px/1.5 "Segoe UI",
+          14px/1.45 "Segoe UI",
           sans-serif;
         font-variant-numeric: tabular-nums;
       }
       main,
       header div {
-        width: min(1160px, 94%);
+        width: min(1200px, 94%);
         margin: auto;
       }
       header {
-        background: #122440;
+        background: #101e3b;
         color: white;
       }
       header div,
       .bar,
-      form,
-      aside {
+      aside,
+      nav {
         display: flex;
         align-items: center;
-        gap: 14px;
-        flex-wrap: wrap;
+        gap: 12px;
       }
       header div {
-        height: 58px;
+        height: 62px;
       }
       header b {
-        font-size: 21px;
+        font-size: 22px;
         letter-spacing: -1px;
       }
       header span {
-        border-left: 1px solid #506079;
         padding-left: 16px;
-        color: #c2cfe3;
+        border-left: 1px solid #44516a;
+        color: #ced7ec;
+      }
+      nav {
+        margin-left: auto;
+        gap: 24px;
+      }
+      a {
+        color: #dce5ff;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      a:hover {
+        text-decoration: underline;
       }
       .bar {
         justify-content: space-between;
+        flex-wrap: wrap;
       }
-      h1 {
-        font-size: 28px;
-        letter-spacing: -1px;
+      main > .bar {
         margin: 22px 0 16px;
       }
+      h1,
       h2 {
-        font-size: 17px;
         margin: 0;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: 29px;
+      }
+      h2 {
+        font-size: 18px;
       }
       small,
       label,
       footer,
       summary {
-        color: #536581;
         font-size: 13px;
+        color: var(--muted);
       }
-      input,
-      button,
-      select {
-        border: 1px solid #ced7e4;
-        border-radius: 7px;
-        background: white;
-        color: inherit;
-        padding: 8px 11px;
-        font: inherit;
-        min-height: 38px;
+      form,
+      .cards,
+      .analysis {
+        display: grid;
+        gap: 16px;
+        margin-bottom: 16px;
       }
-      button,
-      select,
-      summary {
-        cursor: pointer;
-      }
-      button:hover {
-        background: #eaf1ff;
+      form {
+        grid-template-columns: 1.3fr 1fr 1fr 1.55fr auto;
+        align-items: end;
+        gap: 12px;
       }
       label {
         display: grid;
-        gap: 4px;
-        flex: 1;
+        gap: 5px;
         font-weight: 600;
+        min-width: 0;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        color: var(--ink);
+        background: white;
+        border: 1px solid #d5ddea;
+        border-radius: 8px;
+        height: 39px;
+        padding: 0 12px;
+        min-width: 0;
+        font-weight: 500;
       }
       label > * {
-        font-weight: 400;
         width: 100%;
-        min-width: 130px;
       }
-      form {
-        align-items: end;
-        margin-bottom: 18px;
+      .search-field {
+        position: relative;
+        min-width: 0;
+      }
+      #query, #completion {
+        font: 500 14px/normal "Segoe UI", sans-serif;
+        padding: 0 10px;
+        width: 100%;
+      }
+      #completion {
+        position: absolute;
+        inset: 0;
+        border: 1px solid transparent;
+        display: flex;
+        align-items: center;
+        color: #8593aa;
+        white-space: pre;
+        pointer-events: none;
+        overflow: hidden;
+        padding-right: 26px;
+      }
+      #prefix { visibility: hidden; }
+      #suffix { overflow: hidden; }
+      button,
+      select,
+      th,
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        border-color: #8da6f1;
+        background: #f5f8ff;
+      }
+      :focus-visible {
+        outline: 3px solid #799cf5;
+        outline-offset: 2px;
       }
       aside,
       article,
-      section {
-        border: 1px solid #dfe5ee;
+      section,
+      details {
         background: white;
-        border-radius: 12px;
-        padding: 17px 21px;
-        margin-bottom: 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        box-shadow: 0 2px 4px #17234304;
+        min-width: 0;
       }
       aside {
-        background: #fff4eb;
-        border-color: #facba8;
-        color: #87370e;
+        padding: 13px 18px;
+        background: #fff6ed;
+        border-color: #f5d4b0;
+        color: #833c15;
+        margin-bottom: 16px;
+      }
+      aside:before {
+        content: "!";
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 28px;
+        height: 28px;
+        background: #ffdfbd;
+        border-radius: 50%;
+        font-weight: 800;
       }
       aside strong {
-        display: block;
-        font-size: 16px;
+        margin-right: 14px;
       }
       aside button {
         margin-left: auto;
-        border-color: #edbc9b;
+        white-space: nowrap;
+        height: 34px;
+        font-weight: 600;
+        color: #883b12;
+        border-color: #edc29f;
       }
       .neutral {
-        background: #ebf2ff;
-        color: #224c91;
-        border-color: #cadbfa;
+        background: #edf3ff;
+        border-color: #d4e2ff;
+        color: #294990;
+      }
+      .neutral:before {
+        content: "i";
+        background: #dae6ff;
       }
       .cards {
-        display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
       }
-      article b {
-        font-size: clamp(20px, 3vw, 31px);
-        display: block;
-        letter-spacing: -1px;
+      article,
+      section {
+        padding: 18px 21px;
+      }
+      article {
+        position: relative;
+        --accent: #315bda;
+      }
+      article:nth-child(2) {
+        --accent: #e75c42;
+      }
+      article:nth-child(3) {
+        --accent: #00877d;
       }
       article small:first-child {
+        display: flex;
+        align-items: center;
+        gap: 8px;
         font-weight: 600;
+        color: #43526c;
       }
-      article:nth-child(2) b {
-        color: #bc4626;
+      article small:first-child:before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        background: var(--accent);
+        border-radius: 3px;
+      }
+      article b {
+        display: block;
+        font-size: clamp(23px, 2.5vw, 33px);
+        letter-spacing: -0.04em;
+        margin: 4px 0;
+      }
+      article svg {
+        position: absolute;
+        right: 5%;
+        width: 31%;
+        top: 30%;
+        height: 40%;
+        color: var(--accent);
+      }
+      .analysis {
+        grid-template-columns: minmax(0, 2fr) minmax(310px, 1fr);
+      }
+      .plot {
+        height: 214px;
+        position: relative;
+        margin-top: 16px;
+        overflow: hidden;
+      }
+      .plot:has(canvas[hidden]) {
+        overflow: auto;
       }
       .plot:after {
         content: attr(data-note);
       }
-      .plot {
-        overflow: auto;
-        height: 225px;
-        margin-top: 14px;
+      #metric {
+        height: 34px;
+        font-size: 13px;
+      }
+      #ranking {
+        display: grid;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      #ranking button {
+        display: grid;
+        grid-template-columns: 100px 1fr 50px;
+        gap: 10px;
+        align-items: center;
+        border: 0;
+        padding: 0;
+        height: 30px;
+        text-align: left;
+        font-size: 13px;
+      }
+      #ranking b {
+        text-align: right;
+      }
+      progress {
+        width: 100%;
+        height: 8px;
+        appearance: none;
+        border: 0;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #edf1fa;
+      }
+      progress::-webkit-progress-bar {
+        background: #edf1fa;
+      }
+      progress::-webkit-progress-value {
+        background: #5479df;
+        border-radius: 6px;
+      }
+      progress::-moz-progress-bar {
+        background: #5479df;
       }
       .scroll {
         overflow: auto;
+        margin-top: 14px;
       }
       table {
-        width: 100%;
         border-collapse: collapse;
-        text-align: right;
+        width: 100%;
         white-space: nowrap;
-        margin-top: 12px;
+        text-align: right;
       }
       th,
       td {
-        padding: 10px 12px;
-        border-bottom: 1px solid #edf0f5;
+        padding: 11px 12px;
+        border-bottom: 1px solid #edf0f6;
       }
       th {
-        background: #f6f8fc;
         font-size: 12px;
-        color: #526581;
-        cursor: pointer;
+        background: #f5f7fc;
+        color: #52627d;
       }
-      th:first-child,
-      td:first-child {
+      th[aria-sort] {
+        color: var(--blue);
+      }
+      :is(td, th):nth-child(-n + 2) {
         text-align: left;
-        font-weight: 600;
       }
-      tr:hover {
-        background: #f4f8ff;
+      td:first-child {
+        font-weight: 600;
+        position: sticky;
+        left: 0;
+        background: white;
+      }
+      td:nth-child(2) {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      tr:hover td {
+        background: #f5f8ff;
       }
       .bad {
-        color: #ad3818;
-        font-weight: 600;
+        color: #bf441b;
+        font-weight: 700;
+        background: #fff5ed;
       }
       footer {
-        padding: 0 4px 32px;
+        padding: 16px 0 30px;
       }
-      @media (max-width: 680px) {
+      details {
+        padding: 14px 20px;
+      }
+      summary {
+        font-weight: 600;
+      }
+      @media (max-width: 960px) {
+        .analysis {
+          grid-template-columns: 1fr;
+        }
+        article svg {
+          width: 24%;
+        }
+        article,
+        section {
+          padding: 15px;
+        }
+        form {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        label:last-of-type {
+          grid-column: span 2;
+        }
+        aside strong {
+          display: block;
+        }
+      }
+      @media (max-width: 750px) {
+        header span,
+        nav a:last-child {
+          display: none;
+        }
+        nav {
+          gap: 12px;
+          font-size: 12px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        main > .bar {
+          gap: 2px;
+          margin: 16px 0;
+        }
+        form {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        label:first-child {
+          grid-column: span 2;
+        }
+        label:last-of-type {
+          grid-column: auto;
+        }
+        input,
+        select {
+          padding: 0 6px;
+        }
+        aside {
+          flex-wrap: wrap;
+          gap: 8px;
+          padding: 12px;
+        }
+        aside:before {
+          display: none;
+        }
+        aside button {
+          margin: 0;
+        }
         .cards {
           grid-template-columns: 1fr;
-          gap: 0;
+          gap: 8px;
         }
         article {
           padding: 10px 16px;
         }
+        article svg {
+          width: 34%;
+        }
         article b {
-          display: inline;
-          margin: 0 12px;
-        }
-        header span {
-          font-size: 12px;
-        }
-        aside button {
           margin: 0;
+        }
+        section .bar {
+          gap: 6px;
+        }
+        #metric {
+          max-width: 50%;
+        }
+        .plot {
+          height: 180px;
+        }
+        .analysis {
+          gap: 12px;
+        }
+        th,
+        td {
+          padding: 10px 8px;
+        }
+        th:first-child {
+          position: sticky;
+          left: 0;
         }
       }
     </style>
@@ -220,6 +474,10 @@
             fill="none"
           /></svg
         ><b>Pulse</b><span>Operations</span>
+        <nav>
+          <a href="#health">Service health</a><a href="#quality">Data quality</a
+          ><a href="/docs">API docs</a>
+        </nav>
       </div>
     </header>
     <main>
@@ -237,9 +495,14 @@
           >From<input type="date" name="start_date" id="start" required
         /></label>
         <label>To<input type="date" name="end_date" id="end" required /></label>
-        <label
-          >Search<input name="q" type="search" placeholder="Service or region"
-        /></label>
+        <label>Search
+          <span class="search-field">
+            <input id="query" name="q" type="search" placeholder="Service or region"
+              autocomplete="off" spellcheck="false" aria-autocomplete="inline"
+              title="Press Tab or Right Arrow to accept a suggestion" />
+            <span id="completion" aria-hidden="true"><span id="prefix"></span><span id="suffix"></span></span>
+          </span>
+        </label>
         <button type="reset">Reset</button>
       </form>
       <aside id="notice" role="status">Loading usage…</aside>
@@ -258,20 +521,27 @@
             ><small id="costNote"></small>
           </article>
         </div>
-        <section>
-          <div class="bar">
-            <h2>Daily trend</h2>
-            <select aria-label="Trend metric" id="metric">
-              <option value="error_rate">Error rate</option>
-              <option value="requests">Requests</option>
-              <option value="peak">Peak daily P95 (ms)</option>
-            </select>
-          </div>
-          <div class="plot">
-            <canvas id="chart" aria-label="Daily usage trend"></canvas>
-          </div>
-        </section>
-        <section>
+        <div class="analysis">
+          <section>
+            <div class="bar">
+              <h2>Daily trend</h2>
+              <select aria-label="Trend metric" id="metric">
+                <option value="error_rate">Error rate</option>
+                <option value="requests">Requests</option>
+                <option value="peak">Peak daily P95 (ms)</option>
+              </select>
+            </div>
+            <div class="plot">
+              <canvas id="chart" aria-label="Daily usage trend"></canvas>
+            </div>
+          </section>
+          <section>
+            <h2>Top error sources</h2>
+            <small>Share of all errors in this selection</small>
+            <div id="ranking"></div>
+          </section>
+        </div>
+        <section id="health">
           <div class="bar">
             <h2>Service health</h2>
             <small
@@ -313,6 +583,7 @@
         direction = -1;
       const columns = {
         service: "Service",
+        region: "Region",
         requests: "Requests",
         errors: "Errors",
         error_rate: "Error rate",
@@ -320,15 +591,86 @@
         peak_p95: "Peak P95",
         cost_usd: "Cost",
       };
+      function insights(total) {
+        const ranking = $("ranking");
+        ranking.replaceChildren();
+        if (!total) ranking.textContent = "No errors in this selection.";
+        for (const item of [...services]
+          .sort((a, b) => b.errors - a.errors)
+          .slice(0, 5)) {
+          if (!total) break;
+          const btn = document.createElement("button");
+          btn.innerHTML = "<span></span><progress max='100'></progress><b></b>";
+          const share = (100 * item.errors) / total;
+          btn.firstChild.textContent = item.service;
+          btn.querySelector("progress").value = share;
+          btn.lastChild.textContent = share.toFixed(1) + "%";
+          btn.title =
+            number(item.errors) + " errors - filter by " + item.service;
+          btn.onclick = () => {
+            $("service").value = item.service;
+            refresh();
+          };
+          ranking.append(btn);
+        }
+        const daily = [];
+        for (
+          let t = Date.parse($("start").value);
+          t <= Date.parse($("end").value);
+          t += 86400000
+        ) {
+          const day = rows.filter(
+            (r) => r.date === new Date(t).toISOString().slice(0, 10),
+          );
+          const sum = (k) => day.reduce((v, r) => v + r[k], 0);
+          daily.push([
+            day.length ? sum("requests") : null,
+            sum("requests") ? sum("errors") / sum("requests") : null,
+            day.some((r) => r.cost_usd != null) ? sum("cost_usd") : null,
+          ]);
+        }
+        document.querySelectorAll("article").forEach((card, i) => {
+          card.querySelector("svg")?.remove();
+          const values = daily.map((d) => d[i]),
+            valid = values.filter((v) => v != null);
+          if (valid.length < 2) return;
+          const min = Math.min(...valid),
+            range = Math.max(...valid) - min || 1;
+          const path = values
+            .map((v, j) =>
+              v == null
+                ? ""
+                : (values[j - 1] == null ? "M" : "L") +
+                  (2 + (116 * j) / (values.length - 1)) +
+                  " " +
+                  (40 - (34 * (v - min)) / range),
+            )
+            .join(" ");
+          card.insertAdjacentHTML(
+            "beforeend",
+            `<svg viewBox="0 0 120 46" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+          );
+        });
+      }
       function table() {
         $("head").replaceChildren();
         for (const [key, title] of Object.entries(columns)) {
           const th = document.createElement("th");
           th.textContent =
             title + (sort === key ? (direction === 1 ? " ↑" : " ↓") : "");
+          if (sort === key)
+            th.setAttribute(
+              "aria-sort",
+              direction === 1 ? "ascending" : "descending",
+            );
           th.tabIndex = 0;
           th.onclick = () => {
-            direction = sort === key ? -direction : key === "service" ? 1 : -1;
+            direction =
+              sort === key
+                ? -direction
+                : ["service", "region"].includes(key)
+                  ? 1
+                  : -1;
             sort = key;
             table();
           };
@@ -343,8 +685,8 @@
             : b[sort] == null
               ? -1
               : direction *
-                (sort === "service"
-                  ? a.service.localeCompare(b.service)
+                (typeof a[sort] === "string"
+                  ? a[sort].localeCompare(b[sort])
                   : a[sort] - b[sort]),
         );
         $("body").replaceChildren();
@@ -356,6 +698,7 @@
               : (s.change > 0 ? "+" : "") + s.change.toFixed(2) + " pp";
           for (const v of [
             s.service,
+            s.region,
             number(s.requests),
             number(s.errors),
             pct(s.error_rate),
@@ -364,7 +707,7 @@
             usd(s.cost_usd),
           ])
             tr.insertCell().textContent = v;
-          if (s.change >= 0.1) tr.cells[4].className = "bad";
+          if (s.change >= 0.1) tr.cells[5].className = "bad";
         }
       }
       function trend() {
@@ -380,7 +723,13 @@
             group = rows.filter((r) => r.date === day);
           const sum = (k) => group.reduce((n, r) => n + r[k], 0),
             samples = group.map((r) => r.p95_ms).filter((v) => v != null);
-          days.push(day.slice(5));
+          days.push(
+            new Date(t).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              timeZone: "UTC",
+            }),
+          );
           values.push(
             !group.length
               ? null
@@ -427,7 +776,9 @@
                 backgroundColor: fill,
                 fill: true,
                 borderWidth: 2.5,
-                pointRadius: 3,
+                pointRadius: values.length < 8 ? 3 : 1.8,
+                pointHoverRadius: 5,
+                cubicInterpolationMode: "monotone",
                 pointBackgroundColor: "#3064df",
               },
             ],
@@ -534,6 +885,7 @@
           $("costNote").textContent = rows.some((r) => r.cost_usd == null)
             ? "Excludes invalid cost"
             : "USD · selected period";
+          insights(s.errors);
           table();
           trend();
         } catch (e) {
@@ -571,8 +923,42 @@
           " missing latency values and " +
           q.negative_cost +
           " negative cost excluded only from those metrics. Peak P95 is the highest reported daily P95.";
+        const query = $("query");
+        const options = [...new Set([...all.map(r => r.service), ...all.map(r => r.region)])];
+        function clearHint() {
+          $("prefix").textContent = $("suffix").textContent = "";
+        }
+        function suggest(event) {
+          clearHint();
+          const text = query.value;
+          if (!text || event.isComposing || query.selectionStart !== text.length) return;
+          const match = options.find(name => name.startsWith(text.toLowerCase()));
+          if (match) {
+            $("prefix").textContent = text;
+            $("suffix").textContent = match.slice(text.length);
+          }
+        }
+        query.oninput = query.onfocus = suggest;
+        query.onblur = clearHint;
+        query.onclick = suggest;
+        query.onselect = () => {
+          if (query.selectionStart !== query.selectionEnd) clearHint();
+        };
+        query.onkeydown = (event) => {
+          const suffix = $("suffix").textContent;
+          if (!suffix || event.isComposing) return;
+          if (event.key === "Escape") event.preventDefault();
+          if (["Tab", "ArrowRight"].includes(event.key) && !event.shiftKey &&
+              !event.ctrlKey && !event.altKey && !event.metaKey &&
+              query.selectionStart === query.value.length) {
+            event.preventDefault();
+            query.value += suffix;
+            refresh();
+          }
+          if (["Escape","Tab","ArrowRight","ArrowLeft","Home","End"].includes(event.key)) clearHint();
+        };
         form.oninput = refresh;
-        form.onreset = () => setTimeout(refresh);
+        form.onreset = () => { clearHint(); setTimeout(refresh); };
         form.onsubmit = (e) => e.preventDefault();
         $("metric").onchange = trend;
         await refresh();

@@ -70,6 +70,7 @@ def summary(rows, end):
         services.append(
             dict(
                 service=name,
+                region=", ".join(sorted({r["region"] for r in group})),
                 **metrics(group),
                 peak_p95=max(samples, default=None),
                 week=compare(group, end),
