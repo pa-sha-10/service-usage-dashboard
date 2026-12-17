@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pulse · Service overview</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f6fa;
+        color: #192945;
+        font:
+          14px/1.5 "Segoe UI",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header div {
+        width: min(1160px, 94%);
+        margin: auto;
+      }
+      header {
+        background: #122440;
+        color: white;
+      }
+      header div,
+      .bar,
+      form,
+      aside {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header div {
+        height: 58px;
+      }
+      header b {
+        font-size: 21px;
+        letter-spacing: -1px;
+      }
+      header span {
+        border-left: 1px solid #506079;
+        padding-left: 16px;
+        color: #c2cfe3;
+      }
+      .bar {
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: 28px;
+        letter-spacing: -1px;
+        margin: 22px 0 16px;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0;
+      }
+      small,
+      label,
+      footer,
+      summary {
+        color: #536581;
+        font-size: 13px;
+      }
+      input,
+      button,
+      select {
+        border: 1px solid #ced7e4;
+        border-radius: 7px;
+        background: white;
+        color: inherit;
+        padding: 8px 11px;
+        font: inherit;
+        min-height: 38px;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button:hover {
+        background: #eaf1ff;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+        flex: 1;
+        font-weight: 600;
+      }
+      label > * {
+        font-weight: 400;
+        width: 100%;
+        min-width: 130px;
+      }
+      form {
+        align-items: end;
+        margin-bottom: 18px;
+      }
+      aside,
+      article,
+      section {
+        border: 1px solid #dfe5ee;
+        background: white;
+        border-radius: 12px;
+        padding: 17px 21px;
+        margin-bottom: 16px;
+      }
+      aside {
+        background: #fff4eb;
+        border-color: #facba8;
+        color: #87370e;
+      }
+      aside strong {
+        display: block;
+        font-size: 16px;
+      }
+      aside button {
+        margin-left: auto;
+        border-color: #edbc9b;
+      }
+      .neutral {
+        background: #ebf2ff;
+        color: #224c91;
+        border-color: #cadbfa;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      article b {
+        font-size: clamp(20px, 3vw, 31px);
+        display: block;
+        letter-spacing: -1px;
+      }
+      article small:first-child {
+        font-weight: 600;
+      }
+      article:nth-child(2) b {
+        color: #bc4626;
+      }
+      .plot:after {
+        content: attr(data-note);
+      }
+      .plot {
+        overflow: auto;
+        height: 225px;
+        margin-top: 14px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        white-space: nowrap;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #edf0f5;
+      }
+      th {
+        background: #f6f8fc;
+        font-size: 12px;
+        color: #526581;
+        cursor: pointer;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        font-weight: 600;
+      }
+      tr:hover {
+        background: #f4f8ff;
+      }
+      .bad {
+        color: #ad3818;
+        font-weight: 600;
+      }
+      footer {
+        padding: 0 4px 32px;
+      }
+      @media (max-width: 680px) {
+        .cards {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        article {
+          padding: 10px 16px;
+        }
+        article b {
+          display: inline;
+          margin: 0 12px;
+        }
+        header span {
+          font-size: 12px;
+        }
+        aside button {
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#376bea" />
+          <path
+            d="M3 17h7l4-10 5 18 4-10h6"
+            stroke="white"
+            stroke-width="2.5"
+            fill="none"
+          /></svg
+        ><b>Pulse</b><span>Operations</span>
+      </div>
+    </header>
+    <main>
+      <div class="bar">
+        <h1>Service overview</h1>
+        <small id="scope"></small>
+      </div>
+      <form id="filters">
+        <label
+          >Service<select name="service" id="service">
+            <option value="">All services</option>
+          </select></label
+        >
+        <label
+          >From<input type="date" name="start_date" id="start" required
+        /></label>
+        <label>To<input type="date" name="end_date" id="end" required /></label>
+        <label
+          >Search<input name="q" type="search" placeholder="Service or region"
+        /></label>
+        <button type="reset">Reset</button>
+      </form>
+      <aside id="notice" role="status">Loading usage…</aside>
+      <div id="results" hidden>
+        <div class="cards">
+          <article>
+            <small>Total requests</small><b id="volume"></b
+            ><small id="coverage"></small>
+          </article>
+          <article>
+            <small>Error rate</small><b id="rate"></b
+            ><small id="errors"></small>
+          </article>
+          <article>
+            <small>Usage cost</small><b id="cost"></b
+            ><small id="costNote"></small>
+          </article>
+        </div>
+        <section>
+          <div class="bar">
+            <h2>Daily trend</h2>
+            <select aria-label="Trend metric" id="metric">
+              <option value="error_rate">Error rate</option>
+              <option value="requests">Requests</option>
+              <option value="peak">Peak daily P95 (ms)</option>
+            </select>
+          </div>
+          <div class="plot">
+            <canvas id="chart" aria-label="Daily usage trend"></canvas>
+          </div>
+        </section>
+        <section>
+          <div class="bar">
+            <h2>Service health</h2>
+            <small
+              >Change in error rate vs prior week · percentage points</small
+            >
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr id="head"></tr>
+              </thead>
+              <tbody id="body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <details>
+          <summary id="quality">Source data</summary>
+          <p id="notes"></p>
+        </details>
+      </footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        form = $("filters");
+      const number = (n) => n.toLocaleString("en-US"),
+        pct = (n) => (n == null ? "—" : n.toFixed(2) + "%");
+      const usd = (n) =>
+        n == null
+          ? "—"
+          : n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      let rows = [],
+        services = [],
+        chart,
+        version = 0,
+        sort = "error_rate",
+        direction = -1;
+      const columns = {
+        service: "Service",
+        requests: "Requests",
+        errors: "Errors",
+        error_rate: "Error rate",
+        change: "7d change",
+        peak_p95: "Peak P95",
+        cost_usd: "Cost",
+      };
+      function table() {
+        $("head").replaceChildren();
+        for (const [key, title] of Object.entries(columns)) {
+          const th = document.createElement("th");
+          th.textContent =
+            title + (sort === key ? (direction === 1 ? " ↑" : " ↓") : "");
+          th.tabIndex = 0;
+          th.onclick = () => {
+            direction = sort === key ? -direction : key === "service" ? 1 : -1;
+            sort = key;
+            table();
+          };
+          th.onkeydown = (e) => {
+            if (e.key === "Enter") th.click();
+          };
+          $("head").append(th);
+        }
+        services.sort((a, b) =>
+          a[sort] == null
+            ? 1
+            : b[sort] == null
+              ? -1
+              : direction *
+                (sort === "service"
+                  ? a.service.localeCompare(b.service)
+                  : a[sort] - b[sort]),
+        );
+        $("body").replaceChildren();
+        for (const s of services) {
+          const tr = $("body").insertRow();
+          const change =
+            s.change == null
+              ? "—"
+              : (s.change > 0 ? "+" : "") + s.change.toFixed(2) + " pp";
+          for (const v of [
+            s.service,
+            number(s.requests),
+            number(s.errors),
+            pct(s.error_rate),
+            change,
+            s.peak_p95 == null ? "—" : number(s.peak_p95) + " ms",
+            usd(s.cost_usd),
+          ])
+            tr.insertCell().textContent = v;
+          if (s.change >= 0.1) tr.cells[4].className = "bad";
+        }
+      }
+      function trend() {
+        const days = [],
+          values = [],
+          metric = $("metric").value;
+        for (
+          let t = Date.parse($("start").value);
+          t <= Date.parse($("end").value);
+          t += 86400000
+        ) {
+          const day = new Date(t).toISOString().slice(0, 10),
+            group = rows.filter((r) => r.date === day);
+          const sum = (k) => group.reduce((n, r) => n + r[k], 0),
+            samples = group.map((r) => r.p95_ms).filter((v) => v != null);
+          days.push(day.slice(5));
+          values.push(
+            !group.length
+              ? null
+              : metric === "requests"
+                ? sum("requests")
+                : metric === "peak"
+                  ? samples.length
+                    ? Math.max(...samples)
+                    : null
+                  : sum("requests")
+                    ? (100 * sum("errors")) / sum("requests")
+                    : null,
+          );
+        }
+        const fmt = (v) => (metric === "error_rate" ? pct(v) : number(v));
+        if (!window.Chart || !values.some((v) => v != null)) {
+          $("chart").hidden = true;
+          $("chart").parentElement.dataset.note = window.Chart
+            ? "No measurements available"
+            : days
+                .map(
+                  (d, i) =>
+                    d + " " + (values[i] == null ? "—" : fmt(values[i])),
+                )
+                .join(" · ");
+          return;
+        }
+        $("chart").hidden = false;
+        $("chart").parentElement.dataset.note = "";
+        chart?.destroy();
+        const fill = $("chart")
+          .getContext("2d")
+          .createLinearGradient(0, 0, 0, 220);
+        fill.addColorStop(0, "#386cf04d");
+        fill.addColorStop(1, "#386cf000");
+        chart = new Chart($("chart"), {
+          type: "line",
+          data: {
+            labels: days,
+            datasets: [
+              {
+                data: values,
+                borderColor: "#3064df",
+                backgroundColor: fill,
+                fill: true,
+                borderWidth: 2.5,
+                pointRadius: 3,
+                pointBackgroundColor: "#3064df",
+              },
+            ],
+          },
+          options: {
+            maintainAspectRatio: false,
+            animation: false,
+            interaction: { intersect: false, mode: "index" },
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (c) => fmt(c.raw) } },
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { maxTicksLimit: 10, maxRotation: 0 },
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: "#edf1f7" },
+                ticks: { callback: fmt, maxTicksLimit: 6 },
+              },
+            },
+          },
+        });
+      }
+      async function get(path) {
+        const response = await fetch("/api/" + path);
+        if (!response.ok) throw Error("Unable to load usage");
+        return response.json();
+      }
+      function message(title, detail = "", focus = "") {
+        $("notice").className = focus ? "" : "neutral";
+        $("notice").innerHTML = "<div><strong></strong><span></span></div>";
+        $("notice").querySelector("strong").textContent = title;
+        $("notice").querySelector("span").textContent = detail;
+        if (focus && !$("service").value) {
+          const button = document.createElement("button");
+          button.textContent = "View " + focus + " →";
+          button.onclick = () => {
+            $("service").value = focus;
+            refresh();
+          };
+          $("notice").append(button);
+        }
+      }
+      async function refresh() {
+        const id = ++version;
+        if (!form.checkValidity() || $("start").value > $("end").value) {
+          $("results").hidden = true;
+          message("Select a valid date range within the dataset.");
+          return;
+        }
+        const params = "?" + new URLSearchParams(new FormData(form));
+        try {
+          const [data, s] = await Promise.all([
+            get("usage" + params),
+            get("summary" + params),
+          ]);
+          if (id !== version) return;
+          rows = data;
+          $("results").hidden = !rows.length;
+          if (!rows.length) {
+            message(
+              "No matching records",
+              "Try another service, region or date range.",
+            );
+            return;
+          }
+          services = s.services.map((item) => ({
+            ...item,
+            change: item.week?.change,
+          }));
+          const a = s.alert;
+          if (a)
+            message(
+              "Needs attention · " + a.service,
+              "Error rate rose from " +
+                pct(a.week.prior) +
+                " to " +
+                pct(a.week.current) +
+                " over the last two weeks (+" +
+                a.week.change.toFixed(2) +
+                " pp).",
+              a.service,
+            );
+          else
+            message(
+              services.some((x) => x.week)
+                ? "No increase of 0.10 pp or more among comparable services"
+                : "Weekly comparison unavailable",
+              "Each service needs 14 complete days ending on the selected date.",
+            );
+          $("volume").textContent = number(s.requests);
+          $("coverage").textContent =
+            services.length +
+            (services.length === 1 ? " service" : " services") +
+            " · " +
+            rows.length +
+            (rows.length === 1 ? " daily record" : " daily records");
+          $("rate").textContent = pct(s.error_rate);
+          $("errors").textContent = number(s.errors) + " errors";
+          $("cost").textContent = usd(s.cost_usd);
+          $("costNote").textContent = rows.some((r) => r.cost_usd == null)
+            ? "Excludes invalid cost"
+            : "USD · selected period";
+          table();
+          trend();
+        } catch (e) {
+          if (id === version) {
+            $("results").hidden = true;
+            message("Could not display usage", "Please reload the page.");
+            console.error(e);
+          }
+        }
+      }
+      async function init() {
+        const all = await get("usage"),
+          dates = all.map((r) => r.date).sort();
+        for (const name of [...new Set(all.map((r) => r.service))].sort())
+          $("service").add(new Option(name, name));
+        for (const field of [$("start"), $("end")]) {
+          field.min = dates[0];
+          field.max = dates.at(-1);
+          field.defaultValue = field.id === "start" ? field.min : field.max;
+        }
+        $("scope").textContent = "Dataset · " + dates[0] + " — " + dates.at(-1);
+        const q = (await get("summary")).data_quality;
+        $("quality").textContent =
+          "Data quality · " +
+          q.included +
+          " of " +
+          q.input_rows +
+          " source records included";
+        $("notes").textContent =
+          q.duplicates +
+          " duplicate removed. " +
+          q.conflicts +
+          " conflicting Payments-API row excluded after normalization. Web-gateway has no record for Oct 19. " +
+          q.missing_latency +
+          " missing latency values and " +
+          q.negative_cost +
+          " negative cost excluded only from those metrics. Peak P95 is the highest reported daily P95.";
+        form.oninput = refresh;
+        form.onreset = () => setTimeout(refresh);
+        form.onsubmit = (e) => e.preventDefault();
+        $("metric").onchange = trend;
+        await refresh();
+      }
+      init().catch(() => message("Could not load dataset. Please reload."));
+    </script>
+  </body>
+</html>
